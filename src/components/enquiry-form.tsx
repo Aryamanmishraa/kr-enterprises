@@ -58,7 +58,7 @@ export function EnquiryForm() {
   });
 
   const onSubmit = async (values: FormValues) => {
-    if (selectedProducts.some((product) => product.stock < 1)) {
+    if (selectedProducts.some((product) => product.stock !== null && product.stock < 1)) {
       setSubmitError("One or more selected products are currently unavailable. Remove them from your cart and try again.");
       return;
     }

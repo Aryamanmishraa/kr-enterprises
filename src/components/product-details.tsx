@@ -30,13 +30,14 @@ export function ProductDetails({ product, related }: { product: Product; related
   const addSet = useShopStore((state) => state.addSet);
   const toggleWishlist = useShopStore((state) => state.toggleWishlist);
   const isSaved = useShopStore((state) => state.wishlist.includes(product.id));
-  const hasSetQuantity = product.piecesPerSet !== null;
-  const totalPieces = hasSetQuantity ? sets * product.piecesPerSet : null;
+  const piecesPerSet = product.piecesPerSet;
+  const hasSetQuantity = piecesPerSet !== null;
+  const totalPieces = piecesPerSet === null ? null : sets * piecesPerSet;
   const totalPrice = product.priceConfirmed && product.priceUnit === "per-piece" && product.pricePerPiece !== null && totalPieces !== null
     ? totalPieces * product.pricePerPiece
     : null;
-  const minimumSets = hasSetQuantity
-    ? Math.max(1, Math.ceil((product.minimumOrderQuantity ?? product.piecesPerSet) / product.piecesPerSet))
+  const minimumSets = piecesPerSet !== null
+    ? Math.max(1, Math.ceil((product.minimumOrderQuantity ?? piecesPerSet) / piecesPerSet))
     : 1;
   const whatsAppNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
   const whatsAppUrl = isValidWhatsAppNumber(whatsAppNumber)

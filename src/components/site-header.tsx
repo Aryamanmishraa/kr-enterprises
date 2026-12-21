@@ -27,6 +27,7 @@ export function SiteHeader() {
     if (term.length < 2) return [];
     return products.filter((product) =>
       [product.name, product.articleCode, product.category, product.fabric, ...product.colours]
+        .filter((value): value is string => value !== null)
         .some((value) => value.toLowerCase().includes(term)),
     ).slice(0, 5);
   }, [debouncedQuery]);

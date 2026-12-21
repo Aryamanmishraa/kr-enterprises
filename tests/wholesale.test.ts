@@ -8,14 +8,28 @@ const product: Product = {
   id: "demo-1",
   slug: "classic-tee",
   name: "Classic Tee",
+  brand: "Demo",
   articleCode: "UW-001",
+  productCode: null,
   category: "T-Shirts",
   description: "A demo cotton tee.",
   fabric: "Combed cotton",
   gsm: 180,
   pricePerPiece: 250,
+  pricePerSet: null,
+  printedPrice: null,
+  priceConfirmed: true,
+  priceUnit: "per-piece",
   sizes: ["M", "L", "XL", "XXL"],
   colours: ["Black", "White", "Navy", "Stone", "Green", "Burgundy"],
+  colourImages: [],
+  mainImage: "/demo.webp",
+  catalogueImage: "/demo-catalogue.webp",
+  originalCatalogueImage: "/demo-original.webp",
+  catalogueDimensions: { width: 1, height: 1 },
+  detailImages: [],
+  features: [],
+  adminReview: [],
   minimumOrderQuantity: 24,
   piecesPerSet: 24,
   stock: 5,
@@ -91,7 +105,7 @@ describe("demo catalogue and filtering", () => {
 
     const inStock = filterCatalogue(products, { ...defaultFilters, availableOnly: true });
     expect(inStock.length).toBeGreaterThan(0);
-    expect(inStock.every((item) => item.stock > 0)).toBe(true);
+    expect(inStock.every((item) => item.stock !== null && item.stock > 0)).toBe(true);
 
     const searched = filterCatalogue(products, { ...defaultFilters, query: "UW-001" });
     expect(searched.map((item) => item.articleCode)).toContain("UW-001");

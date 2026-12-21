@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
   const selectedItems = parsed.data.items.map((item) => {
     const product = products.find((entry) => entry.id === item.productId);
-    if (!product || product.stock < 1 || !isValidSetQuantity(product, item.sets)) return null;
+    if (!product || (product.stock !== null && product.stock < 1) || !isValidSetQuantity(product, item.sets)) return null;
     return { productId: product.id, sets: item.sets, product };
   });
   if (selectedItems.some((item) => item === null)) {
