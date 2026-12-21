@@ -106,7 +106,7 @@ const cropImage = async (input, [left, top, width, height], output, bounds, qual
   }
   const { data, info } = await sharp(input)
     .extract({ left, top, width, height })
-    .resize(900, 1200, { fit: "inside", withoutEnlargement: true })
+    .resize(900, 1200, { fit: "inside" })
     .toBuffer({ resolveWithObject: true });
   await sharp({
     create: { width: 900, height: 1200, channels: 3, background: "#f6f5f2" },
