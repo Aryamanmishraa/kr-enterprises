@@ -572,7 +572,7 @@ img { object-fit: cover; }
   .announcement { padding: 0 4%; }
   .announcement > span:nth-child(2) { display: none; }
   .announcement a { margin-left: auto; }
-  .header-inner { height: 66px; padding: 0 4%; }
+  .header-inner { position: relative; height: 66px; padding: 0 4%; }
   .mobile-menu-button { display: inline-grid; }
   .header-inner > .brand-logo-link { position: absolute; left: 50%; transform: translateX(-50%); }
   .header-inner > .mobile-menu-button, .header-inner > .header-actions { position: relative; z-index: 1; }
