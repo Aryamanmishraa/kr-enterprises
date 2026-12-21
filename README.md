@@ -56,6 +56,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical deployment URL. Add a MongoDB URI to
 | `CLOUDINARY_API_KEY` | Server-side Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Server-side Cloudinary secret |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Fallback public number; admin business settings take precedence |
+| `NEXT_PUBLIC_BUSINESS_EMAIL` | Fallback public contact email; admin business settings take precedence |
 
 ## Database seeding
 

@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/db";
 import { BusinessSettings } from "@/models";
 
 export const runtime = "nodejs";
+const defaultBusinessEmail = process.env.NEXT_PUBLIC_BUSINESS_EMAIL ?? "ravimishraofficially@gmail.com";
 
 export async function GET() {
   try {
@@ -11,7 +12,7 @@ export async function GET() {
     return NextResponse.json({
       businessName: settings?.businessName ?? "KR Enterprises",
       whatsappNumber: settings?.whatsappNumber ?? process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-      email: settings?.email ?? "",
+      email: settings?.email || defaultBusinessEmail,
       phone: settings?.phone ?? "",
       address: settings?.address ?? "",
       taxRate: settings?.taxRate ?? 0,
@@ -24,7 +25,7 @@ export async function GET() {
     return NextResponse.json({
       businessName: "KR Enterprises",
       whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-      email: "",
+      email: defaultBusinessEmail,
       phone: "",
       address: "",
       taxRate: 0,
