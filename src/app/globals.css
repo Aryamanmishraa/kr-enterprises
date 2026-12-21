@@ -574,6 +574,8 @@ img { object-fit: cover; }
   .announcement a { margin-left: auto; }
   .header-inner { height: 66px; padding: 0 4%; }
   .mobile-menu-button { display: inline-grid; }
+  .header-inner > .brand-logo-link { position: absolute; left: 50%; transform: translateX(-50%); }
+  .header-inner > .mobile-menu-button, .header-inner > .header-actions { position: relative; z-index: 1; }
   .desktop-nav { display: none; }
   .header-actions { gap: 7px; }
   .header-enquire { display: none; }
